@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Plan Project Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">BP</div>
+      <div>
+        <div class="title">Business Plan Project</div>
+        <div class="subtitle">Dashboard interativo estilo “Project”</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn" id="btnNew">Novo</button>
+      <button class="btn" id="btnAdd">+ Tarefa</button>
+      <button class="btn danger" id="btnDelete" disabled>Excluir</button>
+      <div class="sep"></div>
+      <button class="btn" id="btnAuto">Auto-schedule</button>
+      <label class="toggle">
+        <input type="checkbox" id="toggleCascade" checked>
+        <span>Cascade</span>
+      </label>
+      <div class="sep"></div>
+      <button class="btn" id="btnExport">Export JSON</button>
+      <label class="btn ghost" for="fileImport">Import JSON</label>
+      <input type="file" id="fileImport" accept="application/json" hidden>
+      <button class="btn ghost" id="btnCsv">Export CSV</button>
+      <button class="btn ghost" id="btnClear">Limpar storage</button>
+    </div>
+  </header>
+
+  <section class="statusbar">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="filters">
+      <div class="field">
+        <label>Start</label>
+        <input type="date" id="startDate" />
+      </div>
+      <div class="field">
+        <label>Horas/dia</label>
+        <input type="number" id="hoursPerDay" min="1" max="24" step="1" />
+      </div>
+      <div class="field">
+        <label>Fase</label>
+        <select id="filterPhase"></select>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="filterStatus"></select>
+      </div>
+      <div class="field search">
+        <label>Buscar</label>
+        <input type="text" id="search" placeholder="ID, tarefa, fase..." />
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="gridPane" id="gridPane">
+      <div class="gridHeader">
+        <div class="gridTitle">Tarefas</div>
+        <div class="gridHint">Clique numa linha para selecionar. Edite campos direto na tabela. ☑ conclui.</div>
+      </div>
+      <div class="gridWrap">
+        <table class="grid" id="taskTable">
+          <thead>
+            <tr>
+              <th style="width:72px">ID</th>
+              <th style="min-width:260px">Tarefa</th>
+              <th style="width:180px">Fase</th>
+              <th style="width:72px">Dias</th>
+              <th style="width:118px">Start</th>
+              <th style="width:118px">End</th>
+              <th style="width:120px">Depends</th>
+              <th style="width:140px">Status</th>
+              <th style="width:72px">Done</th>
+              <th style="min-width:260px">Entregável / Notes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" title="Arraste para redimensionar"></div>
+
+    <section class="ganttPane">
+      <div class="ganttHeader">
+        <div>
+          <div class="ganttTitle">Gantt (dias úteis)</div>
+          <div class="ganttHint">Arraste a barra para mover. Arraste a alça à direita para mudar duração.</div>
+        </div>
+        <div class="legend">
+          <span class="pill">Not Started</span>
+          <span class="pill inprog">In Progress</span>
+          <span class="pill blocked">Blocked</span>
+          <span class="pill done">Done</span>
+        </div>
+      </div>
+
+      <div class="gantt" id="gantt">
+        <div class="ganttWeeks" id="ganttWeeks"></div>
+        <div class="ganttDays" id="ganttDays"></div>
+        <div class="ganttBody" id="ganttBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Persistência local via <code>localStorage</code>. Para publicar: hospede esta pasta (ex.: Netlify/GitHub Pages) e pronto.</div>
+    <div class="muted">Sem backend. Sem desculpas. Só trabalho.</div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
